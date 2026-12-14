@@ -36,6 +36,7 @@ BuildRequires:	pkgconfig(libpng)
 BuildRequires:	pkgconfig(liblzma)
 BuildRequires:	pkgconfig(libevent)
 BuildRequires:	pkgconfig(openscenegraph)
+BuildRequires:	openscenegraph-plugins
 BuildRequires:	pkgconfig(openal)
 BuildRequires:	pkgconfig(speex)
 BuildRequires:	pkgconfig(speexdsp)
