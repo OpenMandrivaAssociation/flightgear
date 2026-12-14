@@ -1,26 +1,19 @@
 Summary:	The FlightGear Flight Simulator
 Name:		flightgear
-Version:	2020.3.19
-Release:	2
+Version:	2024.1.8
+Release:	1
 License:	GPLv2+
 Group:		Games/Other
 Url:		https://www.flightgear.org/
-Source0: https://sourceforge.net/projects/flightgear/files/release-2020.3/%{name}-%{version}.tar.bz2
-Source11:	%{name}.16.png
-Source12:	%{name}.32.png
-Source13:	%{name}.48.png
-Source14:	%{name}.64.png
-Source15:	%{name}.128.png
-
-Patch0:		flightgear-2020.3.5-fix-build-openmandriva.patch
-Patch1:		flightgear-2020.3.6-non-x86.patch
-Patch2:		flightgear-2020.3.18-clang16.patch
+Source0:	https://gitlab.com/flightgear/flightgear/-/archive/%{version}/flightgear-%{version}.tar.bz2
 
 BuildRequires:	cmake
 BuildRequires:	ninja
 BuildRequires:	cmake(SimGear) >= %{version}
 BuildRequires:	cmake(Qt5Qml)
+BuildRequires:	cmake(Qt5Quick)
 BuildRequires:	cmake(Qt5QuickWidgets)
+BuildRequires:	cmake(Qt5Svg)
 BuildRequires:	cmake(Qt5Widgets)
 BuildRequires:	cmake(Qt5LinguistTools)
 BuildRequires:	qt5-linguist
@@ -63,7 +56,6 @@ upon by anyone interested in contributing.
 %files -f %{name}.lang
 %doc README AUTHORS docs-mini/
 %{_bindir}/*
-%{_datadir}/applications/%{name}.desktop
 %{_datadir}/applications/org.flightgear.FlightGear.desktop
 %{_iconsdir}/hicolor/16x16/apps/%{name}.png
 %{_iconsdir}/hicolor/22x22/apps/%{name}.png
@@ -106,6 +98,8 @@ export CXXFLAGS="%{optflags} -fPIC"
 	-DSYSTEM_FLITE:BOOL=ON \
 	-DSYSTEM_SPEEX=ON \
 	-DSYSTEM_GSM=ON \
+	-DENABLE_GPSSMOOTH=OFF \
+	-DENABLE_METAR=OFF \
 	-DBUILD_SHARED_LIBS=OFF \
 	-DSIMGEAR_SHARED=ON
 
@@ -117,35 +111,9 @@ export CXXFLAGS="%{optflags} -fPIC"
 
 %find_lang %{name} --with-man --all-name
 
-mkdir -p %{buildroot}%{_datadir}/applications
-mkdir -p %{buildroot}%{_iconsdir}/hicolor/16x16/apps
-mkdir -p %{buildroot}%{_iconsdir}/hicolor/32x32/apps
-mkdir -p %{buildroot}%{_iconsdir}/hicolor/48x48/apps
-mkdir -p %{buildroot}%{_iconsdir}/hicolor/64x64/apps
-mkdir -p %{buildroot}%{_iconsdir}/hicolor/128x128/apps
-cat > %{buildroot}%{_datadir}/applications/%{name}.desktop << EOF
-[Desktop Entry]
-Name=Flight Gear
-Name[ru]=Flight Gear
-Comment=Flight Gear
-Comment[ru]=Авиасимулятор Flight Gear
-Exec=fgfs
-Icon=%{name}
-Terminal=false
-Type=Application
-StartupNotify=true
-Categories=Game;Simulation;
-EOF
-
-#install -m644 %{SOURCE11} -D %{buildroot}%{_miconsdir}/%{name}.png
-install -m644 %{SOURCE11} -D %{buildroot}%{_iconsdir}/hicolor/16x16/apps/%{name}.png
-install -m644 %{SOURCE12} -D %{buildroot}%{_iconsdir}/hicolor/32x32/apps/%{name}.png
-install -m644 %{SOURCE13} -D %{buildroot}%{_iconsdir}/hicolor/48x48/apps/%{name}.png
-install -m644 %{SOURCE14} -D %{buildroot}%{_iconsdir}/hicolor/64x64/apps/%{name}.png
-install -m644 %{SOURCE15} -D %{buildroot}%{_iconsdir}/hicolor/128x128/apps/%{name}.png
-#install -m644 %{SOURCE13} -D %{buildroot}%{_liconsdir}/%{name}.png
-
 rm -rf %{buildroot}%{_docdir}/FlightGear
 
-# remove obsolete utilities (taken from OBS)
-cd %{buildroot}%{_bindir} && rm GPSsmooth MIDGsmooth UGsmooth metar
+rm -f %{buildroot}%{_bindir}/GPSsmooth \
+	%{buildroot}%{_bindir}/MIDGsmooth \
+	%{buildroot}%{_bindir}/UGsmooth \
+	%{buildroot}%{_bindir}/metar
