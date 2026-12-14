@@ -112,6 +112,9 @@ export CXXFLAGS="%{optflags} -fPIC"
 %install
 %ninja_install -C build
 
+# AppImage staging copies. The real files are installed under /usr/share.
+rm -rf %{buildroot}%{_prefix}/appdir
+
 %find_lang %{name} --with-man --all-name
 
 rm -rf %{buildroot}%{_docdir}/FlightGear
