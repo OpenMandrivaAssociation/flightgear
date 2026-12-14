@@ -10,6 +10,8 @@ Source0:	https://gitlab.com/flightgear/flightgear/-/archive/%{version}/flightgea
 BuildRequires:	cmake
 BuildRequires:	ninja
 BuildRequires:	cmake(SimGear) >= %{version}
+BuildRequires:	cmake(Qt5Gui)
+BuildRequires:	cmake(Qt5Network)
 BuildRequires:	cmake(Qt5Qml)
 BuildRequires:	cmake(Qt5Quick)
 BuildRequires:	cmake(Qt5QuickWidgets)
@@ -25,7 +27,6 @@ BuildRequires:	fltk-devel
 BuildRequires:	glew-devel
 BuildRequires:	gsm-devel
 BuildRequires:	plib-devel
-BuildRequires:	qt5-devel
 BuildRequires:	subversion-devel
 BuildRequires:	pkgconfig(apr-1)
 BuildRequires:	pkgconfig(dbus-1)
