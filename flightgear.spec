@@ -10,15 +10,13 @@ Source0:	https://gitlab.com/flightgear/flightgear/-/archive/%{version}/flightgea
 BuildRequires:	cmake
 BuildRequires:	ninja
 BuildRequires:	cmake(SimGear) >= %{version}
-BuildRequires:	cmake(Qt5Gui)
-BuildRequires:	cmake(Qt5Network)
-BuildRequires:	cmake(Qt5Qml)
-BuildRequires:	cmake(Qt5Quick)
-BuildRequires:	cmake(Qt5QuickWidgets)
-BuildRequires:	cmake(Qt5Svg)
-BuildRequires:	cmake(Qt5Widgets)
-BuildRequires:	cmake(Qt5LinguistTools)
-BuildRequires:	qt5-linguist
+BuildRequires:	cmake(Qt6Gui)
+BuildRequires:	cmake(Qt6LinguistTools)
+BuildRequires:	cmake(Qt6Network)
+BuildRequires:	cmake(Qt6Qml)
+BuildRequires:	cmake(Qt6Quick)
+BuildRequires:	cmake(Qt6Svg)
+BuildRequires:	cmake(Qt6Widgets)
 BuildRequires:	curl-devel
 BuildRequires:	git-core
 BuildRequires:	boost-devel
@@ -47,6 +45,8 @@ BuildRequires:	pkgconfig(xmu)
 BuildRequires:	pkgconfig(zlib)
 Requires:	%{name}-data = %{version}
 Requires:	openscenegraph-plugins
+# Launcher QML imports QtQuick.Controls, which is not an ELF dependency.
+Requires:	%mklibname Qt6QmlCore
 
 %description
 The FlightGear project is working to create a sophisticated flight simulator
@@ -101,6 +101,7 @@ export CXXFLAGS="%{optflags} -fPIC"
 	-DSYSTEM_GSM=ON \
 	-DENABLE_GPSSMOOTH=OFF \
 	-DENABLE_METAR=OFF \
+	-DCHECK_FOR_QT5=OFF \
 	-DBUILD_SHARED_LIBS=OFF \
 	-DSIMGEAR_SHARED=ON
 
